@@ -1,6 +1,6 @@
-# [Project name]
+# Althea Psicología
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Web pública de una consulta ficticia de psicología y recepción privada para gestionar solicitudes de primera cita.
 
 ## Run & Operate
 
@@ -22,7 +22,11 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/althea` — web pública, formulario, recepción y pantallas de acceso.
+- `artifacts/api-server` — catálogo de citas y solicitudes protegidas.
+- `lib/api-spec/openapi.yaml` — contrato de API; regenerar antes de usar cambios.
+- `lib/db/src/schema` — modelo persistente de solicitudes.
+- `node artifacts/api-server/tests/appointment-flow.mjs` — prueba solicitada, solo desarrollo. Usa una sesión real y temporal de Clerk para la cuenta de recepción configurada, la revoca al acabar y deja una solicitud ficticia.
 
 ## Architecture decisions
 
@@ -30,7 +34,7 @@ _Populate as you build — non-obvious choices a reader couldn't infer from the 
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+Tipos de citas y tarifas ilustrativas, solicitudes con consentimiento y seguimiento de estados por recepción. La identidad de recepción se configura mediante `ALTHEA_RECEPTION_EMAIL`; el servidor exige que ese correo esté verificado en Clerk. Crear otra cuenta no otorga acceso. Desarrollo y producción usan identidades de Clerk separadas.
 
 ## User preferences
 

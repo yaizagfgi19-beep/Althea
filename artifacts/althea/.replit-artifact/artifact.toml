@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Althea Psicología"
+description = "Consulta de psicología ficticia con web pública, solicitud de citas y recepción privada."
+version = "1.0.0"
+id = "artifacts/althea"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23663
+
+[services.development]
+run = "pnpm --filter @workspace/althea run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/althea", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/althea/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23663"
+BASE_PATH = "/"

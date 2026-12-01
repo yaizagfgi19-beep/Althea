@@ -11,6 +11,79 @@ tags:
   - name: health
     description: Health operations
 paths:
+  /appointment-types:
+    get:
+      operationId: listAppointmentTypes
+      responses:
+        "200":
+          description: Tipos de cita
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/AppointmentType" }
+  /requests:
+    post:
+      operationId: createRequest
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RequestInput" }
+      responses:
+        "201":
+          description: Solicitud recibida
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RequestReceipt" }
+  /reception/access:
+    get:
+      operationId: getReceptionAccess
+      responses:
+        "200":
+          description: Permisos del usuario
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ReceptionAccess" }
+  /reception/requests:
+    get:
+      operationId: listRequests
+      responses:
+        "200":
+          description: Solicitudes privadas
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/AppointmentRequest" }
+  /reception/requests/{id}:
+    patch:
+      operationId: updateRequestStatus
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RequestUpdate" }
+      responses:
+        "200":
+          description: Estado guardado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AppointmentRequest" }
+  /reception/summary:
+    get:
+      operationId: getReceptionSummary
+      responses:
+        "200":
+          description: Resumen de recepción
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ReceptionSummary" }
   /healthz:
     get:
       operationId: healthCheck
@@ -26,6 +99,61 @@ paths:
                 $ref: "#/components/schemas/HealthStatus"
 components:
   schemas:
+    AppointmentType:
+      type: object
+      required: [id, name, description, duration, price, modality]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        description: { type: string }
+        duration: { type: integer }
+        price: { type: number }
+        modality: { type: string }
+    RequestInput:
+      type: object
+      additionalProperties: false
+      required: [name, contact, appointmentTypeId, consent]
+      properties:
+        name: { type: string, minLength: 2, maxLength: 100 }
+        contact: { type: string, minLength: 6, maxLength: 150 }
+        appointmentTypeId: { type: string }
+        consent: { type: boolean }
+    RequestReceipt:
+      type: object
+      required: [id, status]
+      properties:
+        id: { type: integer }
+        status: { type: string, enum: [Pendiente] }
+    RequestUpdate:
+      type: object
+      additionalProperties: false
+      required: [status]
+      properties:
+        status: { type: string, enum: [Pendiente, Contactado, Confirmado] }
+    AppointmentRequest:
+      type: object
+      required: [id, name, contact, appointmentTypeId, status, createdAt, updatedAt]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        contact: { type: string }
+        appointmentTypeId: { type: string }
+        status: { type: string, enum: [Pendiente, Contactado, Confirmado] }
+        createdAt: { type: string }
+        updatedAt: { type: string }
+    ReceptionAccess:
+      type: object
+      required: [allowed]
+      properties:
+        allowed: { type: boolean }
+    ReceptionSummary:
+      type: object
+      required: [total, pending, contacted, confirmed]
+      properties:
+        total: { type: integer }
+        pending: { type: integer }
+        contacted: { type: integer }
+        confirmed: { type: integer }
     HealthStatus:
       type: object
       properties:

@@ -1,0 +1,1 @@
+- [Althea: límites del producto](product-boundaries.md) — consulta ficticia, referencia visual del usuario y exclusiones explícitas.
