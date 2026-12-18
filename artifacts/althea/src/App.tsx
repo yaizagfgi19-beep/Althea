@@ -87,7 +87,7 @@ function AuthLayout({ children }: { children: ReactNode }) {
   return (
     <div className="grid min-h-[100dvh] bg-background md:grid-cols-2">
       <div className="relative hidden overflow-hidden bg-secondary md:block">
-        <img src={asset("meditacion.jpg")} alt="" className="absolute inset-0 h-full w-full object-cover mix-blend-multiply" />
+        <img src={asset("meditacion.png")} alt="" className="absolute inset-0 h-full w-full object-cover mix-blend-multiply" />
         <p className="absolute bottom-10 left-10 font-display text-4xl font-light italic text-primary">el arte de volver a ti</p>
       </div>
       <div className="flex flex-col items-center justify-center gap-6 px-4 py-10">

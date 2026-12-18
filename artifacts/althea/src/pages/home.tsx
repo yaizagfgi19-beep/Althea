@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useImperativeHandle, useRef, useState, type ReactNode } from "react";
+import { forwardRef, useImperativeHandle, useRef, useState, type ReactNode } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -20,25 +20,8 @@ import { cn } from "@/lib/utils";
 export const euro = (n: number) =>
   new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 2 }).format(n);
 
-function Reveal({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [seen, setSeen] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => e.isIntersecting && (setSeen(true), io.disconnect()), { threshold: 0.15 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return (
-    <div
-      ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={cn("transition-all duration-[900ms] ease-out", seen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6", className)}
-    >
-      {children}
-    </div>
-  );
+function Reveal({ children, className }: { children: ReactNode; className?: string; delay?: number }) {
+  return <div className={cn("opacity-100", className)}>{children}</div>;
 }
 
 const schema = z.object({
@@ -74,17 +57,17 @@ export default function Home() {
         <div className="absolute right-0 top-0 h-[400px] w-[400px] rounded-full bg-accent/40 blur-3xl" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 pt-12 md:grid-cols-[1.1fr_0.9fr] md:px-10 md:pb-28 md:pt-20">
           <div>
-            <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-card/70 px-4 py-1.5 text-xs tracking-[0.18em] text-primary animate-in fade-in duration-700">
+            <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-card/70 px-4 py-1.5 text-xs tracking-[0.18em] text-primary">
               <Sprout className="h-3.5 w-3.5" /> PRIMER PASO, SIN PRISA
             </p>
-            <h1 className="font-display text-[3.2rem] font-light leading-[0.95] tracking-tight text-primary sm:text-7xl lg:text-[6.4rem] animate-in fade-in slide-in-from-bottom-4 duration-1000">
+            <h1 className="font-display text-[3.2rem] font-light leading-[0.95] tracking-tight text-primary sm:text-7xl lg:text-[6.4rem]">
               el arte de<br />
               <em className="font-normal text-[hsl(130_18%_48%)]">volver</em> a ti
             </h1>
-            <p className="mt-8 max-w-md text-lg leading-relaxed text-foreground/75 animate-in fade-in duration-1000 delay-300 fill-mode-both">
+            <p className="mt-8 max-w-md text-lg leading-relaxed text-foreground/75">
               Pedir ayuda no es rendirse: es empezar a escucharte. En Althea preparamos un espacio tranquilo para que des ese primer paso a tu ritmo.
             </p>
-            <div className="mt-10 flex flex-wrap items-center gap-4 animate-in fade-in duration-1000 delay-500 fill-mode-both">
+            <div className="mt-10 flex flex-wrap items-center gap-4">
               <a href="#solicitud" className="group inline-flex items-center gap-3 rounded-full bg-primary px-7 py-4 text-primary-foreground shadow-[0_18px_40px_-18px_hsl(152_49%_24%/0.7)] transition-transform hover:-translate-y-0.5" data-testid="button-hero-cta">
                 Solicitar primera cita <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </a>
@@ -95,7 +78,7 @@ export default function Home() {
           </div>
           <div className="relative mx-auto w-full max-w-md md:max-w-none">
             <div className="absolute inset-6 rounded-[48%_52%_44%_56%/56%_44%_56%_44%] bg-secondary" />
-            <img src={asset("meditacion.jpg")} alt="Ilustración en acuarela de una mujer meditando entre plantas" className="relative w-full mix-blend-multiply animate-in fade-in zoom-in-95 duration-1000" data-testid="img-hero" />
+            <img src={asset("meditacion.png")} alt="Ilustración en acuarela de una mujer meditando entre plantas" className="relative w-full mix-blend-multiply" data-testid="img-hero" />
             <Leaf className="sway absolute -left-2 bottom-16 h-10 w-10 text-[hsl(130_18%_55%)]" />
           </div>
         </div>
