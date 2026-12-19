@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import type { Request, Response } from "express";
 
-export const DEMO_RECEPTION_EMAIL = "recepcion.demo@althea.test";
+export const DEMO_RECEPTION_EMAIL = "recepcion.demo@example.com";
 const DEMO_RECEPTION_PASSWORD = "AltheaDemo2026!";
 const DEMO_COOKIE_NAME = "althea_demo_reception";
 const DEMO_SESSION_TTL_MS = 24 * 60 * 60 * 1000;

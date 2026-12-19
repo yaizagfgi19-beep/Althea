@@ -107,7 +107,7 @@ function DemoSignInBox() {
   const [, setLocation] = useLocation();
   const qc = useQueryClient();
   const demoLogin = useDemoLogin();
-  const [email, setEmail] = useState("recepcion.demo@althea.test");
+  const [email, setEmail] = useState("recepcion.demo@example.com");
   const [password, setPassword] = useState("AltheaDemo2026!");
   const [error, setError] = useState<string | null>(null);
 
@@ -136,41 +136,45 @@ function DemoSignInBox() {
     >
       <p className="text-sm font-medium text-primary">Acceso de demostración con datos ficticios</p>
       <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-        Para explorar el panel de recepción sin usar datos personales, utiliza esta cuenta de demostración:
+        Utiliza este formulario para probar el panel sin datos personales ni correos reales:
       </p>
       <div className="mt-3 space-y-2.5">
-        <div>
-          <label htmlFor="demo-email" className="block text-xs text-foreground/80">Usuario demo</label>
-          <input
-            id="demo-email"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            className="mt-1 h-10 w-full rounded-xl border border-border bg-card px-3 text-sm text-foreground outline-none focus:border-primary"
-            data-testid="input-demo-email"
-          />
-        </div>
-        <div>
-          <label htmlFor="demo-password" className="block text-xs text-foreground/80">Contraseña demo</label>
-          <input
-            id="demo-password"
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            className="mt-1 h-10 w-full rounded-xl border border-border bg-card px-3 text-sm text-foreground outline-none focus:border-primary"
-            data-testid="input-demo-password"
-          />
+        <div className="grid gap-2.5 sm:grid-cols-[1.4fr_1fr]">
+          <div>
+            <label htmlFor="demo-email" className="block text-xs text-foreground/80">Usuario demo</label>
+            <input
+              id="demo-email"
+              type="email"
+              autoComplete="username"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              className="mt-1 h-10 w-full rounded-xl border border-border bg-card px-3 text-sm text-foreground outline-none focus:border-primary"
+              data-testid="input-demo-email"
+            />
+          </div>
+          <div>
+            <label htmlFor="demo-password" className="block text-xs text-foreground/80">Contraseña demo</label>
+            <input
+              id="demo-password"
+              type="password"
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              className="mt-1 h-10 w-full rounded-xl border border-border bg-card px-3 text-sm text-foreground outline-none focus:border-primary"
+              data-testid="input-demo-password"
+            />
+          </div>
         </div>
         <p className="text-[11px] text-muted-foreground">
-          Credenciales: <span className="font-mono text-foreground">recepcion.demo@althea.test</span> · <span className="font-mono text-foreground">AltheaDemo2026!</span>
+          Credenciales: <span className="font-mono text-foreground">recepcion.demo@example.com</span> · <span className="font-mono text-foreground">AltheaDemo2026!</span>
         </p>
         {error && <p className="text-xs text-destructive" data-testid="text-demo-error">{error}</p>}
         <button
           type="submit"
           disabled={demoLogin.isPending}
-          className="w-full rounded-full border border-primary bg-card px-4 py-2.5 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-primary-foreground disabled:opacity-60"
+          className="w-full rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60"
           data-testid="button-demo-login"
         >
           {demoLogin.isPending ? "Accediendo..." : "Entrar con cuenta de demostración"}
@@ -183,8 +187,13 @@ function DemoSignInBox() {
 function SignInPage() {
   return (
     <AuthLayout>
-      <SignIn routing="path" path={`${basePath}/sign-in`} signUpUrl={`${basePath}/sign-up`} fallbackRedirectUrl={`${basePath}/recepcion`} />
       <DemoSignInBox />
+      <div className="flex w-full max-w-[440px] items-center gap-3 text-xs text-muted-foreground">
+        <span className="h-px flex-1 bg-border" />
+        <span>o acceso personal del equipo</span>
+        <span className="h-px flex-1 bg-border" />
+      </div>
+      <SignIn routing="path" path={`${basePath}/sign-in`} signUpUrl={`${basePath}/sign-up`} fallbackRedirectUrl={`${basePath}/recepcion`} />
     </AuthLayout>
   );
 }
