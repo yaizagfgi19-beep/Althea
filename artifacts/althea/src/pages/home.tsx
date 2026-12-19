@@ -114,7 +114,7 @@ export default function Home() {
       <section id="espacio" className="scroll-mt-20">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 md:grid-cols-2 md:px-10 md:py-32">
           <Reveal className="relative">
-            <img src={asset("espacio-althea.jpg")} alt="Consulta cálida con sofá, plantas y luz de tarde" className="aspect-[4/5] w-full rounded-[2rem] object-cover shadow-[0_40px_80px_-40px_hsl(152_40%_15%/0.6)]" data-testid="img-consulta" />
+            <img src={asset("consulta-es.jpg")} alt="Consulta cálida con sofá, plantas y luz de tarde" className="aspect-[4/5] w-full rounded-[2rem] object-cover shadow-[0_40px_80px_-40px_hsl(152_40%_15%/0.6)]" data-testid="img-consulta" />
             <div className="absolute -bottom-6 -right-2 rounded-2xl bg-card px-6 py-4 shadow-lg md:-right-8">
               <p className="font-display text-lg italic text-primary">“Las personas no son problemas,</p>
               <p className="font-display text-lg italic text-primary">son historias.”</p>
@@ -222,7 +222,7 @@ export default function Home() {
       <section id="solicitud" className="scroll-mt-16 px-3 pb-20 md:px-10">
         <div className="mx-auto grid max-w-7xl overflow-hidden rounded-[2.5rem] bg-primary text-primary-foreground md:grid-cols-[0.85fr_1.15fr]">
           <div className="relative hidden md:block">
-            <img src={asset("espacio-althea.jpg")} alt="" className="h-full w-full object-cover opacity-70" />
+            <img src={asset("consulta-es.jpg")} alt="" className="h-full w-full object-cover opacity-70" />
             <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/30 to-transparent" />
             <p className="absolute bottom-10 left-10 right-10 font-display text-3xl font-light italic leading-snug">Dar el primer paso ya es empezar a volver.</p>
           </div>
