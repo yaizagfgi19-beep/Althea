@@ -1,0 +1,44 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "YtfH_LKqidVvQjxjvxOsh"
+uri = "file://artifacts/althea/public/assets/espacio-althea.jpg"
+type = "image"
+title = "El espacio — Althea Psicología"
+description = "Fotografía de la consulta luminosa en tonos verde suave y beige, con plantas y sin texto ni marcas de agua."
+logical_id = "4dd4c638-b26c-4123-a81b-daffacec489a"
+content_hash = "sha256:47f5e2b0f9f4aeeed24127c01f8aac6fd894555a725a253a5e7cc84e055ede38"
+size = 266773
+mtime_ms = 1797679971990
+storage_uri = "gcs://replit-rams-assets-kira/rams/assets/repl:c77a8cc6-a556-4723-b90a-41703d3d5aaa/4dd4c638-b26c-4123-a81b-daffacec489a/d7a06d5b-04db-4c7c-a136-e33652712349"
+storage_version_token = "1797680399376230"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "7zKPGCmZzulSRAqXk4Chw"
+uri = "file://attached_assets/althea-espacio-seccion.jpg"
+type = "image"
+title = "Sección «El espacio» actualizada"
+description = "Captura de cómo queda la sección «El espacio» en la web de Althea Psicología con la nueva fotografía."
+logical_id = "77fc399c-0dd1-41ed-bdf5-0e49fa6f36fe"
+content_hash = "sha256:65241d483e3d5da876c8afff1817f475868633ede42f66372523a8e46eca3c7c"
+size = 114761
+mtime_ms = 1797680437046
+storage_uri = "gcs://replit-rams-assets-kira/rams/assets/repl:c77a8cc6-a556-4723-b90a-41703d3d5aaa/77fc399c-0dd1-41ed-bdf5-0e49fa6f36fe/6751d3d5-1e0c-42d1-95fd-e84400193bca"
+storage_version_token = "1797680444911681"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "pJ_m78OoLqqhjCC6yXJMm"
+uri = "file://attached_assets/althea-espacio-seccion-es.jpg"
+type = "image"
+title = "Sección «El espacio» con la imagen original traducida al español"
+description = "Captura de cómo queda la sección «El espacio» con la foto original conservada y todos sus textos traducidos al español."
+logical_id = "44e610c1-a16a-4261-8196-103e4ec55d6e"
+content_hash = "sha256:615a11c93e2782baaa239072f6a920bb3a3ed544b2fb5db5b55a52250bddbed3"
+size = 108352
+mtime_ms = 1797680540893
+storage_uri = "gcs://replit-rams-assets-kira/rams/assets/repl:c77a8cc6-a556-4723-b90a-41703d3d5aaa/44e610c1-a16a-4261-8196-103e4ec55d6e/208c5671-bdf9-49f6-92bd-82136b2bfab5"
+storage_version_token = "1797680550752785"
+content_type = "image/jpeg"
