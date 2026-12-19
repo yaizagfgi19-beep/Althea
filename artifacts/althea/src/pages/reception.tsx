@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { useAuth, useClerk, useUser } from "@clerk/react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Inbox, Lock, LogOut, RotateCcw, Search } from "lucide-react";
@@ -8,6 +8,7 @@ import {
   getGetReceptionSummaryQueryKey,
   getListAppointmentTypesQueryKey,
   getListRequestsQueryKey,
+  useDemoLogout,
   useGetReceptionAccess,
   useGetReceptionSummary,
   useListAppointmentTypes,
@@ -30,10 +31,28 @@ const tone: Record<AppointmentRequestStatus, string> = {
 const fmt = (d: string) =>
   new Intl.DateTimeFormat("es-ES", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(d));
 
-function Shell({ children }: { children: React.ReactNode }) {
+function Shell({ isDemo, children }: { isDemo?: boolean; children: React.ReactNode }) {
   const { isSignedIn } = useAuth();
   const { user } = useUser();
   const { signOut } = useClerk();
+  const [, setLocation] = useLocation();
+  const qc = useQueryClient();
+  const demoLogout = useDemoLogout();
+
+  const handleExit = async () => {
+    if (isDemo) {
+      await demoLogout.mutateAsync();
+      qc.clear();
+      if (!isSignedIn) {
+        setLocation("/");
+        return;
+      }
+    }
+    if (isSignedIn) {
+      await signOut({ redirectUrl: basePath || "/" });
+    }
+  };
+
   return (
     <div className="min-h-[100dvh] bg-background">
       <header className="border-b border-border/70 bg-card/60 backdrop-blur">
@@ -41,10 +60,12 @@ function Shell({ children }: { children: React.ReactNode }) {
           <Link href="/" className="flex items-center gap-3" data-testid="link-home"><LogoMark className="h-10 w-10" /><Wordmark /></Link>
           <div className="flex items-center gap-4 text-sm">
             <span className="hidden text-muted-foreground sm:inline">Recepción</span>
-            {isSignedIn && (
+            {(isSignedIn || isDemo) && (
               <>
-                <span className="hidden max-w-[12rem] truncate text-foreground/70 md:inline">{user?.firstName ?? "Sesión iniciada"}</span>
-                <button onClick={() => signOut({ redirectUrl: basePath || "/" })} className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 hover:border-primary hover:text-primary" data-testid="button-signout">
+                <span className="hidden max-w-[12rem] truncate text-foreground/70 md:inline">
+                  {isDemo ? "Sesión demo" : (user?.firstName ?? "Sesión iniciada")}
+                </span>
+                <button onClick={handleExit} className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 hover:border-primary hover:text-primary" data-testid="button-signout">
                   <LogOut className="h-4 w-4" /> Salir
                 </button>
               </>
@@ -71,12 +92,22 @@ function Notice({ title, text, children }: { title: string; text: string; childr
 export default function Reception() {
   const { isLoaded, isSignedIn } = useAuth();
   const access = useGetReceptionAccess({
-    query: { enabled: isLoaded && !!isSignedIn, queryKey: getGetReceptionAccessQueryKey(), refetchOnMount: "always" },
+    query: { enabled: isLoaded, queryKey: getGetReceptionAccessQueryKey(), refetchOnMount: "always" },
   });
 
+  const isDemo = Boolean(access.data?.allowed && access.data?.isDemo);
+
   let body: React.ReactNode;
-  if (!isLoaded || (isSignedIn && access.isLoading)) {
+  if (!isLoaded || access.isLoading) {
     body = <div className="mx-auto max-w-6xl space-y-4 px-5 py-12 md:px-8"><Skeleton className="h-10 w-64" /><Skeleton className="h-28 w-full" /><Skeleton className="h-64 w-full" /></div>;
+  } else if (access.isError) {
+    body = (
+      <Notice title="No hemos podido comprobar tu acceso" text="Puede ser un problema momentáneo de conexión.">
+        <button onClick={() => access.refetch()} className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm text-primary-foreground" data-testid="button-retry-access"><RotateCcw className="h-4 w-4" />Reintentar</button>
+      </Notice>
+    );
+  } else if (access.data?.allowed) {
+    body = <Dashboard />;
   } else if (!isSignedIn) {
     body = (
       <Notice title="Área privada" text="La recepción es solo para el equipo autorizado. Inicia sesión para continuar.">
@@ -84,22 +115,14 @@ export default function Reception() {
         <Link href="/" className="rounded-full border border-border px-6 py-3 text-sm" data-testid="link-back-home">Volver a la web</Link>
       </Notice>
     );
-  } else if (access.isError) {
-    body = (
-      <Notice title="No hemos podido comprobar tu acceso" text="Puede ser un problema momentáneo de conexión.">
-        <button onClick={() => access.refetch()} className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm text-primary-foreground" data-testid="button-retry-access"><RotateCcw className="h-4 w-4" />Reintentar</button>
-      </Notice>
-    );
-  } else if (!access.data?.allowed) {
+  } else {
     body = (
       <Notice title="Acceso pendiente de autorización" text="Tu cuenta está activa, pero todavía no tiene permiso para ver la recepción. Crear una cuenta no concede acceso: lo autoriza la consulta.">
         <Link href="/" className="rounded-full border border-border px-6 py-3 text-sm" data-testid="link-back-home">Volver a la web</Link>
       </Notice>
     );
-  } else {
-    body = <Dashboard />;
   }
-  return <Shell>{body}</Shell>;
+  return <Shell isDemo={isDemo}>{body}</Shell>;
 }
 
 function Dashboard() {

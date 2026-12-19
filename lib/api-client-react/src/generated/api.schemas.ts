@@ -73,8 +73,22 @@ export interface AppointmentRequest {
   updatedAt: string;
 }
 
+export interface DemoLoginInput {
+  /**
+     * @minLength 3
+     * @maxLength 150
+     */
+  email: string;
+  /**
+     * @minLength 1
+     * @maxLength 150
+     */
+  password: string;
+}
+
 export interface ReceptionAccess {
   allowed: boolean;
+  isDemo?: boolean;
 }
 
 export interface ReceptionSummary {

@@ -1,10 +1,14 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ClerkProvider, SignIn, SignUp, useClerk } from "@clerk/react";
 import { publishableKeyFromHost } from "@clerk/react/internal";
 import { shadcn } from "@clerk/themes";
 import { esES } from "@clerk/localizations";
 import { QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import { Link, Route, Switch, useLocation, Router as WouterRouter } from "wouter";
+import {
+  getGetReceptionAccessQueryKey,
+  useDemoLogin,
+} from "@workspace/api-client-react";
 import { ErrorBoundary } from "@/components/error-boundary";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -56,7 +60,7 @@ const clerkAppearance = {
   },
   elements: {
     rootBox: "w-full flex justify-center",
-    cardBox: "bg-[hsl(60_30%_98%)] rounded-[1.75rem] w-[440px] max-w-full overflow-hidden border border-[hsl(90_14%_84%)] shadow-[0_40px_80px_-40px_hsl(152_40%_15%/0.45)]",
+    cardBox: "bg-[hsl(60_30%_98%)] rounded-[1.75rem] w-full max-w-[440px] overflow-hidden border border-[hsl(90_14%_84%)] shadow-[0_40px_80px_-40px_hsl(152_40%_15%/0.45)]",
     card: "!shadow-none !border-0 !bg-transparent !rounded-none",
     footer: "!shadow-none !border-0 !bg-transparent !rounded-none",
     headerTitle: "font-['Fraunces'] text-2xl font-normal text-[hsl(152_49%_24%)]",
@@ -99,10 +103,88 @@ function AuthLayout({ children }: { children: ReactNode }) {
   );
 }
 
+function DemoSignInBox() {
+  const [, setLocation] = useLocation();
+  const qc = useQueryClient();
+  const demoLogin = useDemoLogin();
+  const [email, setEmail] = useState("recepcion.demo@althea.test");
+  const [password, setPassword] = useState("AltheaDemo2026!");
+  const [error, setError] = useState<string | null>(null);
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    demoLogin.mutate(
+      { data: { email: email.trim(), password } },
+      {
+        onSuccess: async () => {
+          await qc.invalidateQueries({ queryKey: getGetReceptionAccessQueryKey() });
+          setLocation("/recepcion");
+        },
+        onError: () => {
+          setError("Usuario o contraseña de demostración incorrectos.");
+        },
+      },
+    );
+  };
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      className="w-full max-w-[440px] rounded-[1.5rem] border border-primary/15 bg-secondary/50 p-5 text-left"
+      data-testid="card-demo-access"
+    >
+      <p className="text-sm font-medium text-primary">Acceso de demostración con datos ficticios</p>
+      <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+        Para explorar el panel de recepción sin usar datos personales, utiliza esta cuenta de demostración:
+      </p>
+      <div className="mt-3 space-y-2.5">
+        <div>
+          <label htmlFor="demo-email" className="block text-xs text-foreground/80">Usuario demo</label>
+          <input
+            id="demo-email"
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+            className="mt-1 h-10 w-full rounded-xl border border-border bg-card px-3 text-sm text-foreground outline-none focus:border-primary"
+            data-testid="input-demo-email"
+          />
+        </div>
+        <div>
+          <label htmlFor="demo-password" className="block text-xs text-foreground/80">Contraseña demo</label>
+          <input
+            id="demo-password"
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+            className="mt-1 h-10 w-full rounded-xl border border-border bg-card px-3 text-sm text-foreground outline-none focus:border-primary"
+            data-testid="input-demo-password"
+          />
+        </div>
+        <p className="text-[11px] text-muted-foreground">
+          Credenciales: <span className="font-mono text-foreground">recepcion.demo@althea.test</span> · <span className="font-mono text-foreground">AltheaDemo2026!</span>
+        </p>
+        {error && <p className="text-xs text-destructive" data-testid="text-demo-error">{error}</p>}
+        <button
+          type="submit"
+          disabled={demoLogin.isPending}
+          className="w-full rounded-full border border-primary bg-card px-4 py-2.5 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-primary-foreground disabled:opacity-60"
+          data-testid="button-demo-login"
+        >
+          {demoLogin.isPending ? "Accediendo..." : "Entrar con cuenta de demostración"}
+        </button>
+      </div>
+    </form>
+  );
+}
+
 function SignInPage() {
   return (
     <AuthLayout>
       <SignIn routing="path" path={`${basePath}/sign-in`} signUpUrl={`${basePath}/sign-up`} fallbackRedirectUrl={`${basePath}/recepcion`} />
+      <DemoSignInBox />
     </AuthLayout>
   );
 }

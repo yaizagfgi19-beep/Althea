@@ -41,7 +41,32 @@ export const CreateRequestResponse = zod.object({
 
 
 export const GetReceptionAccessResponse = zod.object({
-  "allowed": zod.boolean()
+  "allowed": zod.boolean(),
+  "isDemo": zod.boolean().optional()
+})
+
+
+export const demoLoginBodyEmailMin = 3;
+export const demoLoginBodyEmailMax = 150;
+
+export const demoLoginBodyPasswordMax = 150;
+
+
+
+export const DemoLoginBody = zod.object({
+  "email": zod.string().min(demoLoginBodyEmailMin).max(demoLoginBodyEmailMax),
+  "password": zod.string().min(1).max(demoLoginBodyPasswordMax)
+})
+
+export const DemoLoginResponse = zod.object({
+  "allowed": zod.boolean(),
+  "isDemo": zod.boolean().optional()
+})
+
+
+export const DemoLogoutResponse = zod.object({
+  "allowed": zod.boolean(),
+  "isDemo": zod.boolean().optional()
 })
 
 

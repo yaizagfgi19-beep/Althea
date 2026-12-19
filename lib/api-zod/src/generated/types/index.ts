@@ -9,6 +9,7 @@
 export * from './appointmentRequest';
 export * from './appointmentRequestStatus';
 export * from './appointmentType';
+export * from './demoLoginInput';
 export * from './healthStatus';
 export * from './receptionAccess';
 export * from './receptionSummary';

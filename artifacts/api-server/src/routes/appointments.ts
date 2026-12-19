@@ -3,17 +3,27 @@ import { rateLimit } from "express-rate-limit";
 import { desc, eq, sql } from "drizzle-orm";
 import { db, appointmentRequests } from "@workspace/db";
 import {
-  CreateRequestBody, CreateRequestResponse, ListAppointmentTypesResponse,
+  CreateRequestBody, CreateRequestResponse, DemoLoginBody, DemoLoginResponse,
+  DemoLogoutResponse, GetReceptionAccessResponse, ListAppointmentTypesResponse,
   ListRequestsResponse, UpdateRequestStatusBody, UpdateRequestStatusParams,
   UpdateRequestStatusResponse, GetReceptionSummaryResponse,
 } from "@workspace/api-zod";
 import { appointmentTypes } from "../lib/appointment-types";
-import { hasReceptionAccess, requireReception } from "../middlewares/reception";
+import {
+  clearDemoSessionCookie,
+  setDemoSessionCookie,
+  verifyDemoCredentials,
+} from "../lib/demo-session";
+import { getReceptionSession, requireReception } from "../middlewares/reception";
 
 const router: IRouter = Router();
 const publicRequestLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: "draft-8", legacyHeaders: false,
   message: { error: "Has enviado varias solicitudes. Espera unos minutos antes de intentarlo otra vez." },
+});
+const demoLoginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, limit: 20, standardHeaders: "draft-8", legacyHeaders: false,
+  message: { error: "Demasiados intentos. Espera unos minutos antes de intentarlo de nuevo." },
 });
 const serialize = (row: typeof appointmentRequests.$inferSelect) => ({
   id: row.id, name: row.name, contact: row.contact,
@@ -45,7 +55,24 @@ router.post("/requests", publicRequestLimiter, async (req, res): Promise<void> =
 
 router.get("/reception/access", async (req, res): Promise<void> => {
   res.setHeader("Cache-Control", "no-store");
-  res.json({ allowed: await hasReceptionAccess(req) });
+  res.json(GetReceptionAccessResponse.parse(await getReceptionSession(req)));
+});
+
+router.post("/reception/demo-login", demoLoginLimiter, (req, res): void => {
+  res.setHeader("Cache-Control", "no-store");
+  const parsed = DemoLoginBody.safeParse(req.body);
+  if (!parsed.success || !verifyDemoCredentials(parsed.data.email, parsed.data.password)) {
+    res.status(401).json({ error: "Usuario o contraseña de demostración incorrectos." });
+    return;
+  }
+  setDemoSessionCookie(req, res);
+  res.json(DemoLoginResponse.parse({ allowed: true, isDemo: true }));
+});
+
+router.post("/reception/demo-logout", (req, res): void => {
+  res.setHeader("Cache-Control", "no-store");
+  clearDemoSessionCookie(req, res);
+  res.json(DemoLogoutResponse.parse({ allowed: false, isDemo: false }));
 });
 router.use("/reception/requests", requireReception);
 router.use("/reception/summary", requireReception);

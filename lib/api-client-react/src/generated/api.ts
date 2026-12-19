@@ -27,6 +27,7 @@ import type {
 import type {
   AppointmentRequest,
   AppointmentType,
+  DemoLoginInput,
   HealthStatus,
   ReceptionAccess,
   ReceptionSummary,
@@ -333,6 +334,156 @@ export function useGetReceptionAccess<TData = Awaited<ReturnType<typeof getRecep
 
 
 
+
+export const getDemoLoginUrl = () => {
+
+
+
+
+  return `/api/reception/demo-login`
+}
+
+export const demoLogin = async (demoLoginInput: DemoLoginInput, options?: Parameters<typeof customFetch>[1]): Promise<ReceptionAccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<ReceptionAccess>(getDemoLoginUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(demoLoginInput)
+  }
+);}
+
+
+
+
+
+export const getDemoLoginMutationKey = () => ['demoLogin'] as const;
+
+export const getDemoLoginMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof demoLogin>>, TError,DemoLoginMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof demoLogin>>, TError,DemoLoginMutationVariables, TContext> => {
+
+const mutationKey = getDemoLoginMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof demoLogin>>, DemoLoginMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  demoLogin(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DemoLoginMutationResult = NonNullable<Awaited<ReturnType<typeof demoLogin>>>
+    export type DemoLoginMutationBody = BodyType<DemoLoginInput>
+    export type DemoLoginMutationError = ErrorType<unknown>
+    export type DemoLoginMutationVariables = {data: BodyType<DemoLoginInput>}
+
+    export const useDemoLogin = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof demoLogin>>, TError,DemoLoginMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof demoLogin>>,
+        TError,
+        DemoLoginMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDemoLoginMutationOptions(options), queryClient);
+    }
+
+export const getDemoLogoutUrl = () => {
+
+
+
+
+  return `/api/reception/demo-logout`
+}
+
+export const demoLogout = async ( options?: Parameters<typeof customFetch>[1]): Promise<ReceptionAccess> => {
+
+  return customFetch<ReceptionAccess>(getDemoLogoutUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getDemoLogoutMutationKey = () => ['demoLogout'] as const;
+
+export const getDemoLogoutMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof demoLogout>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof demoLogout>>, TError,void, TContext> => {
+
+const mutationKey = getDemoLogoutMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof demoLogout>>, void> = () => {
+
+
+          return  demoLogout(requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DemoLogoutMutationResult = NonNullable<Awaited<ReturnType<typeof demoLogout>>>
+
+    export type DemoLogoutMutationError = ErrorType<unknown>
+
+
+    export const useDemoLogout = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof demoLogout>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof demoLogout>>,
+        TError,
+        void,
+        TContext
+      > => {
+      return useMutation(getDemoLogoutMutationOptions(options), queryClient);
+    }
 
 export const getListRequestsUrl = () => {
 

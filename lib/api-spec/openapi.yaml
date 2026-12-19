@@ -45,6 +45,29 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/ReceptionAccess" }
+  /reception/demo-login:
+    post:
+      operationId: demoLogin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/DemoLoginInput" }
+      responses:
+        "200":
+          description: Sesión demo iniciada
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ReceptionAccess" }
+  /reception/demo-logout:
+    post:
+      operationId: demoLogout
+      responses:
+        "200":
+          description: Sesión demo cerrada
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ReceptionAccess" }
   /reception/requests:
     get:
       operationId: listRequests
@@ -141,11 +164,19 @@ components:
         status: { type: string, enum: [Pendiente, Contactado, Confirmado] }
         createdAt: { type: string }
         updatedAt: { type: string }
+    DemoLoginInput:
+      type: object
+      additionalProperties: false
+      required: [email, password]
+      properties:
+        email: { type: string, minLength: 3, maxLength: 150 }
+        password: { type: string, minLength: 1, maxLength: 150 }
     ReceptionAccess:
       type: object
       required: [allowed]
       properties:
         allowed: { type: boolean }
+        isDemo: { type: boolean }
     ReceptionSummary:
       type: object
       required: [total, pending, contacted, confirmed]
