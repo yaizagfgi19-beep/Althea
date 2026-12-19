@@ -46,15 +46,14 @@ export const GetReceptionAccessResponse = zod.object({
 })
 
 
-export const demoLoginBodyEmailMin = 3;
-export const demoLoginBodyEmailMax = 150;
+export const demoLoginBodyUsernameMax = 150;
 
 export const demoLoginBodyPasswordMax = 150;
 
 
 
 export const DemoLoginBody = zod.object({
-  "email": zod.string().min(demoLoginBodyEmailMin).max(demoLoginBodyEmailMax),
+  "username": zod.string().min(1).max(demoLoginBodyUsernameMax),
   "password": zod.string().min(1).max(demoLoginBodyPasswordMax)
 })
 

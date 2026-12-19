@@ -61,7 +61,7 @@ router.get("/reception/access", async (req, res): Promise<void> => {
 router.post("/reception/demo-login", demoLoginLimiter, (req, res): void => {
   res.setHeader("Cache-Control", "no-store");
   const parsed = DemoLoginBody.safeParse(req.body);
-  if (!parsed.success || !verifyDemoCredentials(parsed.data.email, parsed.data.password)) {
+  if (!parsed.success || !verifyDemoCredentials(parsed.data.username, parsed.data.password)) {
     res.status(401).json({ error: "Usuario o contraseña de demostración incorrectos." });
     return;
   }

@@ -167,9 +167,9 @@ components:
     DemoLoginInput:
       type: object
       additionalProperties: false
-      required: [email, password]
+      required: [username, password]
       properties:
-        email: { type: string, minLength: 3, maxLength: 150 }
+        username: { type: string, minLength: 1, maxLength: 150 }
         password: { type: string, minLength: 1, maxLength: 150 }
     ReceptionAccess:
       type: object

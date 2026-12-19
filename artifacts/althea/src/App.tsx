@@ -107,7 +107,7 @@ function DemoSignInBox() {
   const [, setLocation] = useLocation();
   const qc = useQueryClient();
   const demoLogin = useDemoLogin();
-  const [email, setEmail] = useState("recepcion.demo@example.com");
+  const [username, setUsername] = useState("recepcion.demo");
   const [password, setPassword] = useState("AltheaDemo2026!");
   const [error, setError] = useState<string | null>(null);
 
@@ -115,7 +115,7 @@ function DemoSignInBox() {
     e.preventDefault();
     setError(null);
     demoLogin.mutate(
-      { data: { email: email.trim(), password } },
+      { data: { username: username.trim(), password } },
       {
         onSuccess: async () => {
           await qc.invalidateQueries({ queryKey: getGetReceptionAccessQueryKey() });
@@ -136,21 +136,21 @@ function DemoSignInBox() {
     >
       <p className="text-sm font-medium text-primary">Acceso de demostración con datos ficticios</p>
       <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-        Utiliza este formulario para probar el panel sin datos personales ni correos reales:
+        Acceso local sin correo ni verificación externa para probar el panel de recepción:
       </p>
       <div className="mt-3 space-y-2.5">
-        <div className="grid gap-2.5 sm:grid-cols-[1.4fr_1fr]">
+        <div className="grid gap-2.5 sm:grid-cols-2">
           <div>
-            <label htmlFor="demo-email" className="block text-xs text-foreground/80">Usuario demo</label>
+            <label htmlFor="demo-username" className="block text-xs text-foreground/80">Usuario demo</label>
             <input
-              id="demo-email"
-              type="email"
+              id="demo-username"
+              type="text"
               autoComplete="username"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
               required
               className="mt-1 h-10 w-full rounded-xl border border-border bg-card px-3 text-sm text-foreground outline-none focus:border-primary"
-              data-testid="input-demo-email"
+              data-testid="input-demo-username"
             />
           </div>
           <div>
@@ -168,7 +168,7 @@ function DemoSignInBox() {
           </div>
         </div>
         <p className="text-[11px] text-muted-foreground">
-          Credenciales: <span className="font-mono text-foreground">recepcion.demo@example.com</span> · <span className="font-mono text-foreground">AltheaDemo2026!</span>
+          Credenciales: <span className="font-mono text-foreground">recepcion.demo</span> · <span className="font-mono text-foreground">AltheaDemo2026!</span>
         </p>
         {error && <p className="text-xs text-destructive" data-testid="text-demo-error">{error}</p>}
         <button

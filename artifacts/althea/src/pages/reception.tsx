@@ -92,13 +92,13 @@ function Notice({ title, text, children }: { title: string; text: string; childr
 export default function Reception() {
   const { isLoaded, isSignedIn } = useAuth();
   const access = useGetReceptionAccess({
-    query: { enabled: isLoaded, queryKey: getGetReceptionAccessQueryKey(), refetchOnMount: "always" },
+    query: { queryKey: getGetReceptionAccessQueryKey(), refetchOnMount: "always" },
   });
 
   const isDemo = Boolean(access.data?.allowed && access.data?.isDemo);
 
   let body: React.ReactNode;
-  if (!isLoaded || access.isLoading) {
+  if (access.isLoading || (!access.data?.allowed && !isLoaded)) {
     body = <div className="mx-auto max-w-6xl space-y-4 px-5 py-12 md:px-8"><Skeleton className="h-10 w-64" /><Skeleton className="h-28 w-full" /><Skeleton className="h-64 w-full" /></div>;
   } else if (access.isError) {
     body = (

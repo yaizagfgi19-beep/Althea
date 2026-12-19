@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import type { Request, Response } from "express";
 
-export const DEMO_RECEPTION_EMAIL = "recepcion.demo@example.com";
+export const DEMO_RECEPTION_USERNAME = "recepcion.demo";
 const DEMO_RECEPTION_PASSWORD = "AltheaDemo2026!";
 const DEMO_COOKIE_NAME = "althea_demo_reception";
 const DEMO_SESSION_TTL_MS = 24 * 60 * 60 * 1000;
@@ -28,11 +28,11 @@ function signPayload(payload: string): string {
     .digest("base64url");
 }
 
-export function verifyDemoCredentials(email: string, password: string): boolean {
-  const normalizedEmail = email.trim().toLowerCase();
-  const emailMatches = safeEqual(normalizedEmail, DEMO_RECEPTION_EMAIL);
+export function verifyDemoCredentials(username: string, password: string): boolean {
+  const normalizedUsername = username.trim().toLowerCase();
+  const usernameMatches = safeEqual(normalizedUsername, DEMO_RECEPTION_USERNAME);
   const passwordMatches = safeEqual(password, DEMO_RECEPTION_PASSWORD);
-  return emailMatches && passwordMatches;
+  return usernameMatches && passwordMatches;
 }
 
 export function setDemoSessionCookie(req: Request, res: Response): void {

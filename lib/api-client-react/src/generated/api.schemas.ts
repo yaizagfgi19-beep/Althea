@@ -75,10 +75,10 @@ export interface AppointmentRequest {
 
 export interface DemoLoginInput {
   /**
-     * @minLength 3
+     * @minLength 1
      * @maxLength 150
      */
-  email: string;
+  username: string;
   /**
      * @minLength 1
      * @maxLength 150
