@@ -107,8 +107,8 @@ function DemoSignInBox() {
   const [, setLocation] = useLocation();
   const qc = useQueryClient();
   const demoLogin = useDemoLogin();
-  const [username, setUsername] = useState("recepcion.demo");
-  const [password, setPassword] = useState("AltheaDemo2026!");
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = (e: FormEvent) => {
@@ -122,7 +122,7 @@ function DemoSignInBox() {
           setLocation("/recepcion");
         },
         onError: () => {
-          setError("Usuario o contraseña de demostración incorrectos.");
+          setError("Usuario o contraseña incorrectos.");
         },
       },
     );
@@ -134,14 +134,14 @@ function DemoSignInBox() {
       className="w-full max-w-[440px] rounded-[1.5rem] border border-primary/15 bg-secondary/50 p-5 text-left"
       data-testid="card-demo-access"
     >
-      <p className="text-sm font-medium text-primary">Acceso de demostración con datos ficticios</p>
+      <p className="text-sm font-medium text-primary">Acceso de demostración</p>
       <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-        Acceso local sin correo ni verificación externa para probar el panel de recepción:
+        Introduce tu usuario y contraseña para entrar al panel de recepción.
       </p>
       <div className="mt-3 space-y-2.5">
         <div className="grid gap-2.5 sm:grid-cols-2">
           <div>
-            <label htmlFor="demo-username" className="block text-xs text-foreground/80">Usuario demo</label>
+            <label htmlFor="demo-username" className="block text-xs text-foreground/80">Usuario</label>
             <input
               id="demo-username"
               type="text"
@@ -154,7 +154,7 @@ function DemoSignInBox() {
             />
           </div>
           <div>
-            <label htmlFor="demo-password" className="block text-xs text-foreground/80">Contraseña demo</label>
+            <label htmlFor="demo-password" className="block text-xs text-foreground/80">Contraseña</label>
             <input
               id="demo-password"
               type="password"
@@ -167,9 +167,6 @@ function DemoSignInBox() {
             />
           </div>
         </div>
-        <p className="text-[11px] text-muted-foreground">
-          Credenciales: <span className="font-mono text-foreground">recepcion.demo</span> · <span className="font-mono text-foreground">AltheaDemo2026!</span>
-        </p>
         {error && <p className="text-xs text-destructive" data-testid="text-demo-error">{error}</p>}
         <button
           type="submit"
@@ -177,7 +174,7 @@ function DemoSignInBox() {
           className="w-full rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60"
           data-testid="button-demo-login"
         >
-          {demoLogin.isPending ? "Accediendo..." : "Entrar con cuenta de demostración"}
+          {demoLogin.isPending ? "Accediendo..." : "Entrar"}
         </button>
       </div>
     </form>
