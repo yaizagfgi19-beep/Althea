@@ -42,7 +42,7 @@ export async function getReceptionSession(
   }
 
   if (hasValidDemoSession(req)) {
-    return { allowed: true, isDemo: true, isAdmin: false };
+    return { allowed: true, isDemo: true, isAdmin: true };
   }
 
   return { allowed: false, isDemo: false, isAdmin: false };
