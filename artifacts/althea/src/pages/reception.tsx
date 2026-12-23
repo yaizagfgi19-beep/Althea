@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { useAuth, useClerk, useUser } from "@clerk/react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -93,13 +93,26 @@ function Notice({ title, text, children }: { title: string; text: string; childr
 export default function Reception({ section = "requests" }: { section?: "requests" | "employees" }) {
   const { isLoaded, isSignedIn } = useAuth();
   const access = useGetReceptionAccess({
-    query: { queryKey: getGetReceptionAccessQueryKey(), refetchOnMount: "always" },
+    query: {
+      queryKey: getGetReceptionAccessQueryKey(),
+      enabled: isLoaded,
+      refetchOnMount: "always",
+    },
   });
+  const previousAuth = useRef({ isLoaded: false, isSignedIn: false });
+
+  useEffect(() => {
+    const previous = previousAuth.current;
+    previousAuth.current = { isLoaded, isSignedIn: Boolean(isSignedIn) };
+    if (isLoaded && previous.isLoaded && previous.isSignedIn !== Boolean(isSignedIn)) {
+      void access.refetch();
+    }
+  }, [access.refetch, isLoaded, isSignedIn]);
 
   const isDemo = Boolean(access.data?.allowed && access.data?.isDemo);
 
   let body: React.ReactNode;
-  if (access.isLoading || (!access.data?.allowed && !isLoaded)) {
+  if (!isLoaded || access.isLoading || (isSignedIn && access.isFetching)) {
     body = <div className="mx-auto max-w-6xl space-y-4 px-5 py-12 md:px-8"><Skeleton className="h-10 w-64" /><Skeleton className="h-28 w-full" /><Skeleton className="h-64 w-full" /></div>;
   } else if (access.isError) {
     body = (

@@ -66,7 +66,7 @@ router.post("/reception/demo-login", demoLoginLimiter, (req, res): void => {
     return;
   }
   setDemoSessionCookie(req, res);
-  res.json(DemoLoginResponse.parse({ allowed: true, isDemo: true, isAdmin: false }));
+  res.json(DemoLoginResponse.parse({ allowed: true, isDemo: true, isAdmin: true }));
 });
 
 router.post("/reception/demo-logout", (req, res): void => {
