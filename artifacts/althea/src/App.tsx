@@ -251,7 +251,8 @@ function ClerkProviderWithRoutes() {
           <RoutedErrorBoundary>
             <Switch>
               <Route path="/" component={Home} />
-              <Route path="/recepcion" component={Reception} />
+              <Route path="/recepcion" component={() => <Reception />} />
+              <Route path="/recepcion/empleados" component={() => <Reception section="employees" />} />
               <Route path="/sign-in/*?" component={SignInPage} />
               <Route path="/sign-up/*?" component={SignUpPage} />
               <Route component={NotFound} />

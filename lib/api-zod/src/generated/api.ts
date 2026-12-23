@@ -42,7 +42,8 @@ export const CreateRequestResponse = zod.object({
 
 export const GetReceptionAccessResponse = zod.object({
   "allowed": zod.boolean(),
-  "isDemo": zod.boolean().optional()
+  "isDemo": zod.boolean().optional(),
+  "isAdmin": zod.boolean().optional()
 })
 
 
@@ -59,13 +60,15 @@ export const DemoLoginBody = zod.object({
 
 export const DemoLoginResponse = zod.object({
   "allowed": zod.boolean(),
-  "isDemo": zod.boolean().optional()
+  "isDemo": zod.boolean().optional(),
+  "isAdmin": zod.boolean().optional()
 })
 
 
 export const DemoLogoutResponse = zod.object({
   "allowed": zod.boolean(),
-  "isDemo": zod.boolean().optional()
+  "isDemo": zod.boolean().optional(),
+  "isAdmin": zod.boolean().optional()
 })
 
 
@@ -98,6 +101,42 @@ export const UpdateRequestStatusResponse = zod.object({
   "createdAt": zod.string(),
   "updatedAt": zod.string()
 })
+
+
+export const ListEmployeesResponseItem = zod.object({
+  "id": zod.int(),
+  "email": zod.string(),
+  "active": zod.boolean(),
+  "createdAt": zod.string()
+})
+export const ListEmployeesResponse = zod.array(ListEmployeesResponseItem)
+
+
+export const addEmployeeBodyEmailMin = 3;
+export const addEmployeeBodyEmailMax = 150;
+
+
+
+export const AddEmployeeBody = zod.object({
+  "email": zod.string().min(addEmployeeBodyEmailMin).max(addEmployeeBodyEmailMax)
+})
+
+export const AddEmployeeResponse = zod.object({
+  "employee": zod.object({
+  "id": zod.int(),
+  "email": zod.string(),
+  "active": zod.boolean(),
+  "createdAt": zod.string()
+}),
+  "invitationSent": zod.boolean()
+})
+
+
+export const RemoveEmployeeParams = zod.object({
+  "id": zod.coerce.number().int()
+})
+
+export const RemoveEmployeeResponse = zod.void()
 
 
 export const GetReceptionSummaryResponse = zod.object({

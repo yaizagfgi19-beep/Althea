@@ -19,6 +19,7 @@ import {
 import { LogoMark, Wordmark } from "@/components/brand";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/hooks/use-toast";
+import { EmployeesPanel } from "@/pages/employees";
 import { cn } from "@/lib/utils";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -89,7 +90,7 @@ function Notice({ title, text, children }: { title: string; text: string; childr
   );
 }
 
-export default function Reception() {
+export default function Reception({ section = "requests" }: { section?: "requests" | "employees" }) {
   const { isLoaded, isSignedIn } = useAuth();
   const access = useGetReceptionAccess({
     query: { queryKey: getGetReceptionAccessQueryKey(), refetchOnMount: "always" },
@@ -106,8 +107,14 @@ export default function Reception() {
         <button onClick={() => access.refetch()} className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm text-primary-foreground" data-testid="button-retry-access"><RotateCcw className="h-4 w-4" />Reintentar</button>
       </Notice>
     );
+  } else if (access.data?.allowed && section === "employees") {
+    body = access.data.isAdmin ? <EmployeesPanel /> : (
+      <Notice title="Solo para la administradora" text="Tu cuenta no puede gestionar empleados.">
+        <Link href="/recepcion" className="rounded-full border border-border px-6 py-3 text-sm">Volver a las solicitudes</Link>
+      </Notice>
+    );
   } else if (access.data?.allowed) {
-    body = <Dashboard />;
+    body = <Dashboard isAdmin={Boolean(access.data.isAdmin)} />;
   } else if (!isSignedIn) {
     body = (
       <Notice title="Área privada" text="La recepción es solo para el equipo autorizado. Inicia sesión para continuar.">
@@ -125,7 +132,7 @@ export default function Reception() {
   return <Shell isDemo={isDemo}>{body}</Shell>;
 }
 
-function Dashboard() {
+function Dashboard({ isAdmin }: { isAdmin: boolean }) {
   const qc = useQueryClient();
   const { toast } = useToast();
   const poll = { refetchInterval: 30_000, refetchOnMount: "always" as const };
@@ -173,6 +180,9 @@ function Dashboard() {
     <main className="mx-auto max-w-6xl px-5 py-10 md:px-8">
       <p className="text-xs tracking-[0.3em] text-muted-foreground">RECEPCIÓN</p>
       <h1 className="mt-2 font-display text-4xl font-light text-primary">Solicitudes de primera cita</h1>
+      {isAdmin && (
+        <Link href="/recepcion/empleados" className="mt-4 inline-block rounded-full border border-border px-5 py-2 text-sm text-primary hover:border-primary" data-testid="link-employees">Gestión de empleados</Link>
+      )}
 
       <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
         {stats.map(([label, value, cls]) => (

@@ -34,7 +34,7 @@ _Populate as you build — non-obvious choices a reader couldn't infer from the 
 
 ## Product
 
-Tipos de citas y tarifas ilustrativas, solicitudes con consentimiento y seguimiento de estados por recepción. La identidad de recepción se configura mediante `ALTHEA_RECEPTION_EMAIL`; el servidor exige que ese correo esté verificado en Clerk. Crear otra cuenta no otorga acceso. Desarrollo y producción usan identidades de Clerk separadas.
+Tipos de citas y tarifas ilustrativas, solicitudes con consentimiento y seguimiento de estados por recepción. La administradora se configura mediante `ALTHEA_RECEPTION_EMAIL` y autoriza empleados desde «Gestión de empleados»; el servidor exige siempre un correo verificado en Clerk. Crear otra cuenta no otorga acceso. La demo usa los secretos `ALTHEA_DEMO_USER` y `ALTHEA_DEMO_PASSWORD` (nunca en código); sin ellos queda desactivada. Desarrollo y producción usan identidades de Clerk separadas.
 
 ## User preferences
 

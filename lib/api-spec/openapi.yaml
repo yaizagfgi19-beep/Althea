@@ -98,6 +98,41 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/AppointmentRequest" }
+  /reception/employees:
+    get:
+      operationId: listEmployees
+      responses:
+        "200":
+          description: Empleados autorizados (solo administradora)
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Employee" }
+    post:
+      operationId: addEmployee
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/EmployeeInput" }
+      responses:
+        "201":
+          description: Empleado autorizado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/EmployeeInvite" }
+  /reception/employees/{id}:
+    delete:
+      operationId: removeEmployee
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "204":
+          description: Acceso retirado
   /reception/summary:
     get:
       operationId: getReceptionSummary
@@ -177,6 +212,27 @@ components:
       properties:
         allowed: { type: boolean }
         isDemo: { type: boolean }
+        isAdmin: { type: boolean }
+    Employee:
+      type: object
+      required: [id, email, active, createdAt]
+      properties:
+        id: { type: integer }
+        email: { type: string }
+        active: { type: boolean }
+        createdAt: { type: string }
+    EmployeeInput:
+      type: object
+      additionalProperties: false
+      required: [email]
+      properties:
+        email: { type: string, minLength: 3, maxLength: 150 }
+    EmployeeInvite:
+      type: object
+      required: [employee, invitationSent]
+      properties:
+        employee: { $ref: "#/components/schemas/Employee" }
+        invitationSent: { type: boolean }
     ReceptionSummary:
       type: object
       required: [total, pending, contacted, confirmed]

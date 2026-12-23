@@ -9,4 +9,5 @@
 export interface ReceptionAccess {
   allowed: boolean;
   isDemo?: boolean;
+  isAdmin?: boolean;
 }

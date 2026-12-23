@@ -89,6 +89,27 @@ export interface DemoLoginInput {
 export interface ReceptionAccess {
   allowed: boolean;
   isDemo?: boolean;
+  isAdmin?: boolean;
+}
+
+export interface Employee {
+  id: number;
+  email: string;
+  active: boolean;
+  createdAt: string;
+}
+
+export interface EmployeeInput {
+  /**
+     * @minLength 3
+     * @maxLength 150
+     */
+  email: string;
+}
+
+export interface EmployeeInvite {
+  employee: Employee;
+  invitationSent: boolean;
 }
 
 export interface ReceptionSummary {

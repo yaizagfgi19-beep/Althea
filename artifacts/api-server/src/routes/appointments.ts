@@ -66,13 +66,13 @@ router.post("/reception/demo-login", demoLoginLimiter, (req, res): void => {
     return;
   }
   setDemoSessionCookie(req, res);
-  res.json(DemoLoginResponse.parse({ allowed: true, isDemo: true }));
+  res.json(DemoLoginResponse.parse({ allowed: true, isDemo: true, isAdmin: false }));
 });
 
 router.post("/reception/demo-logout", (req, res): void => {
   res.setHeader("Cache-Control", "no-store");
   clearDemoSessionCookie(req, res);
-  res.json(DemoLogoutResponse.parse({ allowed: false, isDemo: false }));
+  res.json(DemoLogoutResponse.parse({ allowed: false, isDemo: false, isAdmin: false }));
 });
 router.use("/reception/requests", requireReception);
 router.use("/reception/summary", requireReception);

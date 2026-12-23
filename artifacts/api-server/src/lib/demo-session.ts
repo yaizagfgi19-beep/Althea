@@ -1,13 +1,18 @@
 import crypto from "node:crypto";
 import type { Request, Response } from "express";
 
-export const DEMO_RECEPTION_USERNAME = "recepcion.demo";
-const DEMO_RECEPTION_PASSWORD = "AltheaDemo2026!";
 const DEMO_COOKIE_NAME = "althea_demo_reception";
 const DEMO_SESSION_TTL_MS = 24 * 60 * 60 * 1000;
 
+// Las credenciales demo viven solo en Secrets. Si faltan, la demo queda desactivada.
+function getDemoCredentials(): { username: string; password: string } | null {
+  const username = process.env.ALTHEA_DEMO_USER?.trim().toLowerCase();
+  const password = process.env.ALTHEA_DEMO_PASSWORD;
+  return username && password ? { username, password } : null;
+}
+
 function getSigningKey(): string {
-  const secret = process.env.SESSION_SECRET || process.env.CLERK_SECRET_KEY;
+  const secret = process.env.SESSION_SECRET;
   if (!secret) {
     throw new Error("SESSION_SECRET must be set to sign demo sessions");
   }
@@ -21,17 +26,21 @@ function safeEqual(a: string, b: string): boolean {
   return crypto.timingSafeEqual(bufA, bufB);
 }
 
+// La firma incluye las credenciales: al cambiarlas se invalidan las sesiones abiertas.
 function signPayload(payload: string): string {
+  const credentials = getDemoCredentials();
+  if (!credentials) throw new Error("Demo access is not configured");
   return crypto
     .createHmac("sha256", getSigningKey())
-    .update(payload)
+    .update(JSON.stringify([payload, credentials.username, credentials.password]))
     .digest("base64url");
 }
 
 export function verifyDemoCredentials(username: string, password: string): boolean {
-  const normalizedUsername = username.trim().toLowerCase();
-  const usernameMatches = safeEqual(normalizedUsername, DEMO_RECEPTION_USERNAME);
-  const passwordMatches = safeEqual(password, DEMO_RECEPTION_PASSWORD);
+  const credentials = getDemoCredentials();
+  if (!credentials) return false;
+  const usernameMatches = safeEqual(username.trim().toLowerCase(), credentials.username);
+  const passwordMatches = safeEqual(password, credentials.password);
   return usernameMatches && passwordMatches;
 }
 
